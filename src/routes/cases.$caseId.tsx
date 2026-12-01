@@ -3,6 +3,7 @@ import { ArrowLeft, Banknote, FileDown, FileJson, FileText, MessageSquare, Radio
 import { toast } from "sonner";
 
 import { ActivityChart } from "@/components/forge/ActivityChart";
+import { Alternatives } from "@/components/forge/Alternatives";
 import { ConfidenceBadge, Panel, PatternTag, StatusBadge } from "@/components/forge/badges";
 import { LegalPanel } from "@/components/forge/LegalPanel";
 import { ScoreBreakdown } from "@/components/forge/ScoreBreakdown";
@@ -74,6 +75,7 @@ function Workspace() {
           <TabsTrigger value="marc">UK MARC</TabsTrigger>
           <TabsTrigger value="mica">MiCA Art. 91</TabsTrigger>
           <TabsTrigger value="evidence">Evidence package</TabsTrigger>
+          <TabsTrigger value="alternatives">Alternative explanations</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="mt-4">
@@ -128,6 +130,7 @@ function Workspace() {
         <TabsContent value="marc" className="mt-4"><Panel><LegalPanel d={d} regime="MARC" /></Panel></TabsContent>
         <TabsContent value="mica" className="mt-4"><Panel><LegalPanel d={d} regime="MiCA" /></Panel></TabsContent>
         <TabsContent value="evidence" className="mt-4"><EvidenceTab d={d} /></TabsContent>
+        <TabsContent value="alternatives" className="mt-4"><Alternatives caseRef={d.caseRef} /></TabsContent>
       </Tabs>
     </div>
   );
@@ -188,6 +191,7 @@ function EvidenceTab({ d }: { d: Detection }) {
           <Button asChild variant="secondary">
             <Link to="/filings/$caseId" params={{ caseId: d.caseRef }}><Scale className="mr-2 h-4 w-4" /> FCA STOR / MiCA filings</Link>
           </Button>
+          <Button asChild variant="outline"><Link to="/expert/$caseId" params={{ caseId: d.caseRef }}><FileText className="h-4 w-4" /> Expert-report draft</Link></Button>
           <Button variant="outline" onClick={() => exportAs("md")}><FileText className="mr-2 h-4 w-4" /> Download Markdown</Button>
           <Button variant="outline" onClick={() => exportAs("json")}><FileJson className="mr-2 h-4 w-4" /> Download JSON</Button>
         </div>

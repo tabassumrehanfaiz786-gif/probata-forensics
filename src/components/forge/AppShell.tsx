@@ -13,6 +13,7 @@ const NAV = [
   { to: "/cases", label: "Case library", icon: FolderSearch, exact: false },
   { to: "/graph", label: "Intelligence graph", icon: Network, exact: false },
   { to: "/live", label: "Live surveillance", icon: Activity, exact: false },
+  { to: "/nexus", label: "Cross-venue Nexus", icon: Network, exact: false },
   { to: "/dossiers", label: "Enforcement dossiers", icon: Gavel, exact: false },
   { to: "/methodology", label: "Methodology", icon: FlaskConical, exact: false },
   { to: "/audit", label: "Audit log", icon: ScrollText, exact: false },
@@ -98,12 +99,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-12 items-center gap-4 border-b border-border bg-background/85 px-5 backdrop-blur">
-          <div className="flex items-center gap-2 md:hidden">
+        <header className="sticky top-0 z-20 flex min-h-12 flex-wrap items-center gap-3 border-b border-border bg-background/85 px-4 py-2 backdrop-blur md:flex-nowrap md:px-5">
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
             <Scale className="h-4 w-4 text-primary" />
             <span className="text-sm font-semibold">Probata Forensics</span>
           </div>
-          <nav className="flex gap-3 text-xs md:hidden">
+          <nav className="order-last flex w-full gap-3 overflow-x-auto whitespace-nowrap pb-1 text-xs md:hidden">
             {NAV.map((n) => <Link key={n.to} to={n.to} className="text-muted-foreground hover:text-foreground">{n.label}</Link>)}
           </nav>
           <div className="hidden items-center gap-2 rounded border border-alert/30 bg-alert/10 px-2 py-0.5 md:flex" title="Pre-loaded cases are a labelled benchmark suite; live cases come from real public trades">

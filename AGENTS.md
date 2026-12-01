@@ -38,3 +38,5 @@ use the editor.
 - Regulatory filing drafts and admissibility checks are pure functions over `EvidencePackage` in `filings.ts`, so filings always match the hashed package.
 - Live leads become cases via pure `promote.ts` (tick buffer → `Scenario` with `live` flag), stored in browser state; their confidence is capped in the store because public tape has no account identity.
 - Real enforcement dossiers live in `dossiers.ts`; every fact and proceeding carries its own official-host source (tested) — never add wallet addresses or tx hashes not quoted in a linked official source.
+- Alternative-hypothesis and expert-draft logic are pure functions; compatibility checks never exclude a defence, and software never signs or certifies an expert report.
+- Cross-venue observations use fixed public market endpoints through a server function; receipt times and third-party aggregates must not be represented as synchronized raw on-chain events or causal evidence.

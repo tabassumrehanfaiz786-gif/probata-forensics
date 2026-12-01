@@ -16,10 +16,12 @@ import { Route as DossiersRouteImport } from './routes/dossiers'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as NexusRouteImport } from './routes/nexus'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as CasesIndexRouteImport } from './routes/cases.index'
 import { Route as CasesCaseIdRouteImport } from './routes/cases.$caseId'
+import { Route as ExpertCaseIdRouteImport } from './routes/expert.$caseId'
 import { Route as FilingsCaseIdRouteImport } from './routes/filings.$caseId'
 import { Route as ReportCaseIdRouteImport } from './routes/report.$caseId'
 
@@ -58,6 +60,11 @@ const MethodologyRoute = MethodologyRouteImport.update({
   path: '/methodology',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NexusRoute = NexusRouteImport.update({
+  id: '/nexus',
+  path: '/nexus',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -76,6 +83,11 @@ const CasesIndexRoute = CasesIndexRouteImport.update({
 const CasesCaseIdRoute = CasesCaseIdRouteImport.update({
   id: '/cases/$caseId',
   path: '/cases/$caseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertCaseIdRoute = ExpertCaseIdRouteImport.update({
+  id: '/expert/$caseId',
+  path: '/expert/$caseId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FilingsCaseIdRoute = FilingsCaseIdRouteImport.update({
@@ -97,9 +109,11 @@ export interface FileRoutesByFullPath {
   '/graph': typeof GraphRoute
   '/live': typeof LiveRoute
   '/methodology': typeof MethodologyRoute
+  '/nexus': typeof NexusRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/cases/$caseId': typeof CasesCaseIdRoute
+  '/expert/$caseId': typeof ExpertCaseIdRoute
   '/filings/$caseId': typeof FilingsCaseIdRoute
   '/report/$caseId': typeof ReportCaseIdRoute
   '/cases/': typeof CasesIndexRoute
@@ -112,9 +126,11 @@ export interface FileRoutesByTo {
   '/graph': typeof GraphRoute
   '/live': typeof LiveRoute
   '/methodology': typeof MethodologyRoute
+  '/nexus': typeof NexusRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/cases/$caseId': typeof CasesCaseIdRoute
+  '/expert/$caseId': typeof ExpertCaseIdRoute
   '/filings/$caseId': typeof FilingsCaseIdRoute
   '/report/$caseId': typeof ReportCaseIdRoute
   '/cases': typeof CasesIndexRoute
@@ -128,9 +144,11 @@ export interface FileRoutesById {
   '/graph': typeof GraphRoute
   '/live': typeof LiveRoute
   '/methodology': typeof MethodologyRoute
+  '/nexus': typeof NexusRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/cases/$caseId': typeof CasesCaseIdRoute
+  '/expert/$caseId': typeof ExpertCaseIdRoute
   '/filings/$caseId': typeof FilingsCaseIdRoute
   '/report/$caseId': typeof ReportCaseIdRoute
   '/cases/': typeof CasesIndexRoute
@@ -145,9 +163,11 @@ export interface FileRouteTypes {
     | '/graph'
     | '/live'
     | '/methodology'
+    | '/nexus'
     | '/reset-password'
     | '/settings'
     | '/cases/$caseId'
+    | '/expert/$caseId'
     | '/filings/$caseId'
     | '/report/$caseId'
     | '/cases/'
@@ -160,9 +180,11 @@ export interface FileRouteTypes {
     | '/graph'
     | '/live'
     | '/methodology'
+    | '/nexus'
     | '/reset-password'
     | '/settings'
     | '/cases/$caseId'
+    | '/expert/$caseId'
     | '/filings/$caseId'
     | '/report/$caseId'
     | '/cases'
@@ -175,9 +197,11 @@ export interface FileRouteTypes {
     | '/graph'
     | '/live'
     | '/methodology'
+    | '/nexus'
     | '/reset-password'
     | '/settings'
     | '/cases/$caseId'
+    | '/expert/$caseId'
     | '/filings/$caseId'
     | '/report/$caseId'
     | '/cases/'
@@ -191,9 +215,11 @@ export interface RootRouteChildren {
   GraphRoute: typeof GraphRoute
   LiveRoute: typeof LiveRoute
   MethodologyRoute: typeof MethodologyRoute
+  NexusRoute: typeof NexusRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   CasesCaseIdRoute: typeof CasesCaseIdRoute
+  ExpertCaseIdRoute: typeof ExpertCaseIdRoute
   FilingsCaseIdRoute: typeof FilingsCaseIdRoute
   ReportCaseIdRoute: typeof ReportCaseIdRoute
   CasesIndexRoute: typeof CasesIndexRoute
@@ -250,6 +276,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MethodologyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nexus': {
+      id: '/nexus'
+      path: '/nexus'
+      fullPath: '/nexus'
+      preLoaderRoute: typeof NexusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -278,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CasesCaseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expert/$caseId': {
+      id: '/expert/$caseId'
+      path: '/expert/$caseId'
+      fullPath: '/expert/$caseId'
+      preLoaderRoute: typeof ExpertCaseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/filings/$caseId': {
       id: '/filings/$caseId'
       path: '/filings/$caseId'
@@ -303,9 +343,11 @@ const rootRouteChildren: RootRouteChildren = {
   GraphRoute: GraphRoute,
   LiveRoute: LiveRoute,
   MethodologyRoute: MethodologyRoute,
+  NexusRoute: NexusRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   CasesCaseIdRoute: CasesCaseIdRoute,
+  ExpertCaseIdRoute: ExpertCaseIdRoute,
   FilingsCaseIdRoute: FilingsCaseIdRoute,
   ReportCaseIdRoute: ReportCaseIdRoute,
   CasesIndexRoute: CasesIndexRoute,

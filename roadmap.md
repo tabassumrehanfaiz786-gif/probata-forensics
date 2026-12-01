@@ -5,3 +5,7 @@
 - [x] Methodology page: detector scores on labelled benchmark + historical-event reconstructions, with tests
 - [x] Official source link for every dossier fact
 - [ ] Live feed reliability: seed with recent real trades, reconnect/stale detection, server fallback (BLOCKED: credits ran out)
+
+- [ ] Alternative-hypothesis assessment with explicit missing data
+- [ ] Expert-report draft with independent review, sources and custody gaps
+- [ ] Real DEX/CEX nexus observations with provenance and uncertainty

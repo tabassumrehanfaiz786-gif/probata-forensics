@@ -101,7 +101,7 @@ export async function buildEvidencePackage(d: Detection, scenario: Scenario, o: 
       limitations: d.limitations,
     },
     auditTrail: {
-      dataSources: [{ venue: d.venue.name, source: d.venue.source, mode: "Sample replay dataset (deterministic)" }],
+      dataSources: [{ venue: d.venue.name, source: d.venue.source, mode: scenario.live ? "Real public trade snapshot (anonymous participants)" : "Sample replay dataset (deterministic)" }],
       detectorVersion: d.detectorVersion,
       legalTemplates: { marc: marc.templateVersion, mica: mica.templateVersion },
       datasetHash,
