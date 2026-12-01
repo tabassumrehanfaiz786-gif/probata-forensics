@@ -20,7 +20,10 @@ export function TeamRoles() {
       const [p, r] = await Promise.all([supabase.from("profiles").select("id,email,display_name").order("created_at"), supabase.from("user_roles").select("user_id,role")]);
       if (p.error) throw p.error;
       if (r.error) throw r.error;
-      return (p.data ?? []).map((m) => ({ ...m, role: topRole((r.data ?? []).filter((x) => x.user_id === m.id).map((x) => x.role as Role)) }));
+      return (p.data ?? []).map((m) => {
+        const roles = (r.data ?? []).filter((x) => x.user_id === m.id).map((x) => x.role as Role);
+        return { ...m, role: roles.length > 0 ? topRole(roles) : null };
+      });
     },
   });
   if (mode !== "team") return null;
@@ -46,12 +49,12 @@ export function TeamRoles() {
           <li key={m.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
             <span className="flex-1 truncate">{m.email}{m.id === user?.id && <span className="ml-2 text-xs text-muted-foreground">(you)</span>}</span>
             {isAdmin && m.id !== user?.id ? (
-              <Select value={m.role} onValueChange={(v) => void change(m.id, m.email, v as Role)}>
-                <SelectTrigger className="h-8 w-40 text-xs" aria-label={`Role for ${m.email}`}><SelectValue /></SelectTrigger>
+              <Select value={m.role ?? ""} onValueChange={(v) => void change(m.id, m.email, v as Role)}>
+                <SelectTrigger className="h-8 w-40 text-xs" aria-label={`Role for ${m.email}`}><SelectValue placeholder="Assign role" /></SelectTrigger>
                 <SelectContent>{(Object.keys(ROLE_LABEL) as Role[]).map((r) => <SelectItem key={r} value={r} className="text-xs">{ROLE_LABEL[r]}</SelectItem>)}</SelectContent>
               </Select>
             ) : (
-              <span className="font-mono text-xs text-primary">{ROLE_LABEL[m.role]}</span>
+              <span className="font-mono text-xs text-primary">{m.role ? ROLE_LABEL[m.role] : "Pending approval"}</span>
             )}
           </li>
         ))}

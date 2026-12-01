@@ -25,6 +25,7 @@ export type Database = {
           ts: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -56,6 +57,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           case_ref: string
           narrative_marc?: string | null
@@ -79,19 +81,20 @@ export type Database = {
           case_ref: string
           created_at: string
           promoted_by: string
-          scenario: Json
+          scenario: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           case_ref: string
           created_at?: string
           promoted_by?: string
-          scenario: Json
+          scenario: NonNullable<Json>
         }
         Update: {
           case_ref?: string
           created_at?: string
           promoted_by?: string
-          scenario?: Json
+          scenario?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -102,6 +105,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -122,6 +126,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -146,6 +151,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_team_member: { Args: { _user_id: string }; Returns: boolean }
       top_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]

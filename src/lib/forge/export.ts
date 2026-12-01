@@ -2,7 +2,10 @@ import type { AuditEntry, CaseStatus, Detection } from "./types";
 
 const cell = (v: unknown) => {
   const s = v == null ? "" : String(v);
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  // Spreadsheet programs interpret leading formula characters even inside quoted CSV cells.
+  // A leading apostrophe makes them display as text without changing the stored evidence.
+  const safe = /^\s*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s) ? `'${s}` : s;
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 
 export function toCsv(header: string[], rows: unknown[][]): string {
