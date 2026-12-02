@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Pillar 1: case-linked injunction and alternative-service drafts, illustrative tracing ledger, source references, exports and tests (public workflow verified; signed-in audit writes not verified)
+
 - [x] Cases + audit log in Lovable Cloud, shared by the whole signed-in team, with export (CSV/JSON)
 - [x] Sign-in page (email, Google, Lovable) and team roles (analyst / compliance / admin)
 - [x] Methodology page: detector scores on labelled benchmark + historical-event reconstructions, with tests

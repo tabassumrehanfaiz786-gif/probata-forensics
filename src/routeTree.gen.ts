@@ -14,6 +14,7 @@ import { Route as AuditRouteImport } from './routes/audit'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DossiersRouteImport } from './routes/dossiers'
 import { Route as GraphRouteImport } from './routes/graph'
+import { Route as InjunctionsRouteImport } from './routes/injunctions'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as NexusRouteImport } from './routes/nexus'
@@ -48,6 +49,11 @@ const DossiersRoute = DossiersRouteImport.update({
 const GraphRoute = GraphRouteImport.update({
   id: '/graph',
   path: '/graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InjunctionsRoute = InjunctionsRouteImport.update({
+  id: '/injunctions',
+  path: '/injunctions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LiveRoute = LiveRouteImport.update({
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/dossiers': typeof DossiersRoute
   '/graph': typeof GraphRoute
+  '/injunctions': typeof InjunctionsRoute
   '/live': typeof LiveRoute
   '/methodology': typeof MethodologyRoute
   '/nexus': typeof NexusRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/dossiers': typeof DossiersRoute
   '/graph': typeof GraphRoute
+  '/injunctions': typeof InjunctionsRoute
   '/live': typeof LiveRoute
   '/methodology': typeof MethodologyRoute
   '/nexus': typeof NexusRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/dossiers': typeof DossiersRoute
   '/graph': typeof GraphRoute
+  '/injunctions': typeof InjunctionsRoute
   '/live': typeof LiveRoute
   '/methodology': typeof MethodologyRoute
   '/nexus': typeof NexusRoute
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dossiers'
     | '/graph'
+    | '/injunctions'
     | '/live'
     | '/methodology'
     | '/nexus'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dossiers'
     | '/graph'
+    | '/injunctions'
     | '/live'
     | '/methodology'
     | '/nexus'
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dossiers'
     | '/graph'
+    | '/injunctions'
     | '/live'
     | '/methodology'
     | '/nexus'
@@ -213,6 +225,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   DossiersRoute: typeof DossiersRoute
   GraphRoute: typeof GraphRoute
+  InjunctionsRoute: typeof InjunctionsRoute
   LiveRoute: typeof LiveRoute
   MethodologyRoute: typeof MethodologyRoute
   NexusRoute: typeof NexusRoute
@@ -260,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/graph'
       fullPath: '/graph'
       preLoaderRoute: typeof GraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/injunctions': {
+      id: '/injunctions'
+      path: '/injunctions'
+      fullPath: '/injunctions'
+      preLoaderRoute: typeof InjunctionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/live': {
@@ -341,6 +361,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   DossiersRoute: DossiersRoute,
   GraphRoute: GraphRoute,
+  InjunctionsRoute: InjunctionsRoute,
   LiveRoute: LiveRoute,
   MethodologyRoute: MethodologyRoute,
   NexusRoute: NexusRoute,

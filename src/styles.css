@@ -193,6 +193,23 @@
   .print-page-break {
     break-before: page;
   }
+  body:has(.injunction-workspace) aside,
+  body:has(.injunction-workspace) main > .injunction-workspace > header,
+  body:has(.injunction-workspace) main ~ header,
+  body:has(.injunction-workspace) div > header {
+    display: none !important;
+  }
+  body:has(.injunction-workspace) div,
+  body:has(.injunction-workspace) main,
+  body:has(.injunction-workspace) section,
+  body:has(.injunction-workspace) pre,
+  body:has(.injunction-workspace) p {
+    background: var(--paper) !important;
+    color: var(--paper-foreground) !important;
+  }
+  .injunction-workspace {
+    padding: 0 !important;
+  }
   @page {
     margin: 16mm 14mm;
   }

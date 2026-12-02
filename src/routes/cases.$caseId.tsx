@@ -192,6 +192,7 @@ function EvidenceTab({ d }: { d: Detection }) {
             <Link to="/filings/$caseId" params={{ caseId: d.caseRef }}><Scale className="mr-2 h-4 w-4" /> FCA STOR / MiCA filings</Link>
           </Button>
           <Button asChild variant="outline"><Link to="/expert/$caseId" params={{ caseId: d.caseRef }}><FileText className="h-4 w-4" /> Expert-report draft</Link></Button>
+          <Button asChild variant="outline"><Link to="/injunctions" search={{ caseId: d.caseRef }}><Scale className="h-4 w-4" /> Injunctions & tracing</Link></Button>
           <Button variant="outline" onClick={() => exportAs("md")}><FileText className="mr-2 h-4 w-4" /> Download Markdown</Button>
           <Button variant="outline" onClick={() => exportAs("json")}><FileJson className="mr-2 h-4 w-4" /> Download JSON</Button>
         </div>

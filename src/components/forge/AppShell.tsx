@@ -15,6 +15,7 @@ const NAV = [
   { to: "/live", label: "Live surveillance", icon: Activity, exact: false },
   { to: "/nexus", label: "Cross-venue Nexus", icon: Network, exact: false },
   { to: "/dossiers", label: "Enforcement dossiers", icon: Gavel, exact: false },
+  { to: "/injunctions", label: "Injunctions & tracing", icon: Scale, exact: false },
   { to: "/methodology", label: "Methodology", icon: FlaskConical, exact: false },
   { to: "/audit", label: "Audit log", icon: ScrollText, exact: false },
   { to: "/settings", label: "Settings", icon: Settings2, exact: false },
