@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AttributionRouteImport } from './routes/attribution'
 import { Route as AuditRouteImport } from './routes/audit'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DossiersRouteImport } from './routes/dossiers'
@@ -29,6 +30,11 @@ import { Route as ReportCaseIdRouteImport } from './routes/report.$caseId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttributionRoute = AttributionRouteImport.update({
+  id: '/attribution',
+  path: '/attribution',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuditRoute = AuditRouteImport.update({
@@ -109,6 +115,7 @@ const ReportCaseIdRoute = ReportCaseIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/attribution': typeof AttributionRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
   '/dossiers': typeof DossiersRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/attribution': typeof AttributionRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
   '/dossiers': typeof DossiersRoute
@@ -146,6 +154,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/attribution': typeof AttributionRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
   '/dossiers': typeof DossiersRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/attribution'
     | '/audit'
     | '/auth'
     | '/dossiers'
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/attribution'
     | '/audit'
     | '/auth'
     | '/dossiers'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/attribution'
     | '/audit'
     | '/auth'
     | '/dossiers'
@@ -221,6 +233,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AttributionRoute: typeof AttributionRoute
   AuditRoute: typeof AuditRoute
   AuthRoute: typeof AuthRoute
   DossiersRoute: typeof DossiersRoute
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attribution': {
+      id: '/attribution'
+      path: '/attribution'
+      fullPath: '/attribution'
+      preLoaderRoute: typeof AttributionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/audit': {
@@ -357,6 +377,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AttributionRoute: AttributionRoute,
   AuditRoute: AuditRoute,
   AuthRoute: AuthRoute,
   DossiersRoute: DossiersRoute,

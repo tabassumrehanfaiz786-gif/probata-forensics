@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Corporate accountability: source-linked governance evidence, attribution review, reasonable-steps and director-duty questions, hashed draft exports and validation
+
 - [x] Pillar 1: case-linked injunction and alternative-service drafts, illustrative tracing ledger, source references, exports and tests (public workflow verified; signed-in audit writes not verified)
 
 - [x] Cases + audit log in Lovable Cloud, shared by the whole signed-in team, with export (CSV/JSON)

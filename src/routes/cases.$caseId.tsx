@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Banknote, FileDown, FileJson, FileText, MessageSquare, Radio, ScanSearch, TrendingUp, Scale } from "lucide-react";
+import { ArrowLeft, Banknote, Building2, FileDown, FileJson, FileText, MessageSquare, Radio, ScanSearch, TrendingUp, Scale } from "lucide-react";
 import { toast } from "sonner";
 
 import { ActivityChart } from "@/components/forge/ActivityChart";
@@ -193,6 +193,7 @@ function EvidenceTab({ d }: { d: Detection }) {
           </Button>
           <Button asChild variant="outline"><Link to="/expert/$caseId" params={{ caseId: d.caseRef }}><FileText className="h-4 w-4" /> Expert-report draft</Link></Button>
           <Button asChild variant="outline"><Link to="/injunctions" search={{ caseId: d.caseRef }}><Scale className="h-4 w-4" /> Injunctions & tracing</Link></Button>
+          <Button asChild variant="outline"><Link to="/attribution" search={{ caseId: d.caseRef }}><Building2 className="h-4 w-4" /> Corporate accountability</Link></Button>
           <Button variant="outline" onClick={() => exportAs("md")}><FileText className="mr-2 h-4 w-4" /> Download Markdown</Button>
           <Button variant="outline" onClick={() => exportAs("json")}><FileJson className="mr-2 h-4 w-4" /> Download JSON</Button>
         </div>

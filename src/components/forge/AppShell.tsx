@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Activity, Cloud, FlaskConical, Gavel, LogOut, Network, FolderSearch, LayoutDashboard, ScrollText, Settings2, ShieldCheck, Scale } from "lucide-react";
+import { Activity, Building2, Cloud, FlaskConical, Gavel, LogOut, Network, FolderSearch, LayoutDashboard, ScrollText, Settings2, ShieldCheck, Scale } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -16,6 +16,7 @@ const NAV = [
   { to: "/nexus", label: "Cross-venue Nexus", icon: Network, exact: false },
   { to: "/dossiers", label: "Enforcement dossiers", icon: Gavel, exact: false },
   { to: "/injunctions", label: "Injunctions & tracing", icon: Scale, exact: false },
+  { to: "/attribution", label: "Corporate accountability", icon: Building2, exact: false },
   { to: "/methodology", label: "Methodology", icon: FlaskConical, exact: false },
   { to: "/audit", label: "Audit log", icon: ScrollText, exact: false },
   { to: "/settings", label: "Settings", icon: Settings2, exact: false },

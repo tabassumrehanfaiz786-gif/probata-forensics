@@ -41,3 +41,4 @@ use the editor.
 - Alternative-hypothesis and expert-draft logic are pure functions; compatibility checks never exclude a defence, and software never signs or certifies an expert report.
 - Cross-venue observations use fixed public market endpoints through a server function; receipt times and third-party aggregates must not be represented as synchronized raw on-chain events or causal evidence.
 - Injunction preparation and tracing models live in pure `injunctions.ts`; user-entered single-asset ledgers never infer ownership from trade tape, and all legal/service outputs remain unsigned drafts without dispatch or enforcement authority.
+- Corporate accountability uses pure `attribution.ts` over case provenance and investigator-supplied governance records; evidence availability never determines fault, individual identity, statutory applicability or liability, and exports are unsigned review briefs rather than regulator notices.
