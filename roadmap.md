@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Corporate accountability: source-linked governance evidence, attribution review, reasonable-steps and director-duty questions, hashed draft exports and validation
+- [x] Corporate accountability: source-linked governance evidence, attribution review, reasonable-steps and director-duty questions, hashed draft exports and validation
+- [x] Adversarial digital trial simulator: case-linked exhibits, claimant/defence submissions, bench review questions, unsigned hashed exports; 14 focused tests and desktop/mobile browser workflow verified
 
 - [x] Pillar 1: case-linked injunction and alternative-service drafts, illustrative tracing ledger, source references, exports and tests (public workflow verified; signed-in audit writes not verified)
 

@@ -17,6 +17,7 @@ const NAV = [
   { to: "/dossiers", label: "Enforcement dossiers", icon: Gavel, exact: false },
   { to: "/injunctions", label: "Injunctions & tracing", icon: Scale, exact: false },
   { to: "/attribution", label: "Corporate accountability", icon: Building2, exact: false },
+  { to: "/courtroom", label: "Trial simulator", icon: Gavel, exact: false },
   { to: "/methodology", label: "Methodology", icon: FlaskConical, exact: false },
   { to: "/audit", label: "Audit log", icon: ScrollText, exact: false },
   { to: "/settings", label: "Settings", icon: Settings2, exact: false },

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AttributionRouteImport } from './routes/attribution'
 import { Route as AuditRouteImport } from './routes/audit'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CourtroomRouteImport } from './routes/courtroom'
 import { Route as DossiersRouteImport } from './routes/dossiers'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as InjunctionsRouteImport } from './routes/injunctions'
@@ -45,6 +46,11 @@ const AuditRoute = AuditRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CourtroomRoute = CourtroomRouteImport.update({
+  id: '/courtroom',
+  path: '/courtroom',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DossiersRoute = DossiersRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/attribution': typeof AttributionRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
+  '/courtroom': typeof CourtroomRoute
   '/dossiers': typeof DossiersRoute
   '/graph': typeof GraphRoute
   '/injunctions': typeof InjunctionsRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/attribution': typeof AttributionRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
+  '/courtroom': typeof CourtroomRoute
   '/dossiers': typeof DossiersRoute
   '/graph': typeof GraphRoute
   '/injunctions': typeof InjunctionsRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/attribution': typeof AttributionRoute
   '/audit': typeof AuditRoute
   '/auth': typeof AuthRoute
+  '/courtroom': typeof CourtroomRoute
   '/dossiers': typeof DossiersRoute
   '/graph': typeof GraphRoute
   '/injunctions': typeof InjunctionsRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/attribution'
     | '/audit'
     | '/auth'
+    | '/courtroom'
     | '/dossiers'
     | '/graph'
     | '/injunctions'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/attribution'
     | '/audit'
     | '/auth'
+    | '/courtroom'
     | '/dossiers'
     | '/graph'
     | '/injunctions'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/attribution'
     | '/audit'
     | '/auth'
+    | '/courtroom'
     | '/dossiers'
     | '/graph'
     | '/injunctions'
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   AttributionRoute: typeof AttributionRoute
   AuditRoute: typeof AuditRoute
   AuthRoute: typeof AuthRoute
+  CourtroomRoute: typeof CourtroomRoute
   DossiersRoute: typeof DossiersRoute
   GraphRoute: typeof GraphRoute
   InjunctionsRoute: typeof InjunctionsRoute
@@ -279,6 +292,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courtroom': {
+      id: '/courtroom'
+      path: '/courtroom'
+      fullPath: '/courtroom'
+      preLoaderRoute: typeof CourtroomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dossiers': {
@@ -380,6 +400,7 @@ const rootRouteChildren: RootRouteChildren = {
   AttributionRoute: AttributionRoute,
   AuditRoute: AuditRoute,
   AuthRoute: AuthRoute,
+  CourtroomRoute: CourtroomRoute,
   DossiersRoute: DossiersRoute,
   GraphRoute: GraphRoute,
   InjunctionsRoute: InjunctionsRoute,
